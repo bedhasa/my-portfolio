@@ -1,119 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { Download, Menu, X } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
-import { Button } from "@/components/ui/Button";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import Link from "next/link";
+import Image from "next/image";
 
 const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "Journey", href: "#journey" },
-  { label: "Projects", href: "#projects" },
-  { label: "Services", href: "#services" },
-  { label: "Blog", href: "#blog" },
-  { label: "Contact", href: "#contact" },
+  ["Home", "/#home"], ["About", "/#about"], ["Projects", "/#projects"],
+  ["Services", "/#services"], ["Blog", "/#blog"], ["Certificates", "/#certificates"],
+  ["Achievements", "/#achievements"], ["Contact", "/#contact"],
 ];
 
-export default function Navbar({ onMenuClick }: { onMenuClick?: () => void }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const linkClass =
-    "rounded-token-full px-3 py-2 text-sm font-medium text-foreground transition-token hover:bg-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-
-  const openGithub = () => {
-    window.open("https://github.com/bedhasa", "_blank", "noopener,noreferrer");
-  };
-
-  const showResumeNotice = () => {
-    alert("CV not inserted yet");
-  };
-
-  return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/75 backdrop-blur-xl">
-      <nav
-        className="mx-auto flex max-w-container items-center justify-between px-section-x py-3"
-        aria-label="Primary navigation"
-      >
-        <div className="flex items-center gap-2">
-          {/* Circular profile button that opens the sidebar on smaller screens */}
-          <button
-            type="button"
-            aria-label="Open profile menu"
-            aria-expanded={false}
-            onClick={onMenuClick}
-            className="group relative h-10 w-10 overflow-hidden rounded-token-full border-2 border-accent/60 bg-surface shadow-soft transition-token hover:border-accent hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:hidden"
-          >
-            <Image
-              src="/images/profile.jpg"
-              alt="Bedasa Negash profile"
-              fill
-              priority
-              sizes="40px"
-              className="object-cover object-top"
-            />
-          </button>
-
-          <a
-            href="#home"
-            className="rounded-token-md px-2 py-1 font-heading text-xl font-bold text-accent transition-token hover:bg-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            Bdhs.
-          </a>
-        </div>
-
-        <div className="hidden items-center gap-1 lg:flex">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} className={linkClass}>
-              {item.label}
-            </a>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-2 sm:flex">
-            <Button variant="ghost" size="icon" aria-label="Open GitHub profile" onClick={openGithub}>
-              <FaGithub aria-hidden size={18} />
-            </Button>
-            <Button variant="secondary" size="sm" onClick={showResumeNotice}>
-              <Download aria-hidden size={16} />
-              Resume
-            </Button>
-          </div>
-
-          <ThemeToggle />
-
-          {/* Right hamburger that toggles the mobile nav links dropdown */}
-          <button
-            type="button"
-            aria-label="Open navigation menu"
-            aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((open) => !open)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-token-full border border-border bg-background text-foreground transition-token hover:border-accent hover:bg-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:hidden"
-          >
-            {mobileOpen ? <X aria-hidden size={20} /> : <Menu aria-hidden size={20} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile nav links dropdown */}
-      {mobileOpen ? (
-        <div className="border-t border-border/80 bg-background/95 backdrop-blur-xl lg:hidden">
-          <nav className="mx-auto flex max-w-container flex-col gap-1 px-section-x py-3" aria-label="Mobile navigation">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-token-full px-3 py-2.5 text-sm font-medium text-foreground transition-token hover:bg-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      ) : null}
-    </header>
-  );
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  return <header className="site-header"><nav className="nav-wrap" aria-label="Primary navigation"><Link className="brand" href="/#home" aria-label="Bedasa Negash home"><Image src="/images/nav-logo.png" alt="Bedasa Negash logo" width={88} height={52} priority /></Link><div className={`nav-links${open ? " nav-open" : ""}`}>{navItems.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}</div><div className="nav-actions"><button className="cv-link" type="button" disabled title="Add your resume PDF at public/resume.pdf to enable this download"><Download size={15} /> CV soon</button><button className="menu-toggle" onClick={() => setOpen((value) => !value)} aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open}>{open ? <X size={20} /> : <Menu size={20} />}</button></div></nav></header>;
 }
